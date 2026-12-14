@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using ECommerce_App.models;
 using ECommerce_App.Repository;
 
 namespace ECommerce_App.Services
@@ -15,21 +16,21 @@ namespace ECommerce_App.Services
             userRepository = new UserRepository();
         }
 
-        public bool Login(string username, string password)
+        public User? Login(string username, string password)
         {
             var user = userRepository.GetUserByUsername(username);
 
             if (user == null)
             {
-                return false;
+                return null;
             }
 
             if (user.Password == password)
             {
-                return true;
+                return user;
             }
 
-            return false;
+            return null;
         }
     }
 }
